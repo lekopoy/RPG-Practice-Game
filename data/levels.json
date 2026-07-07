@@ -1,0 +1,30 @@
+[
+  {
+    "Id" : 0,
+    "name" : "Mist",
+    "music" : "filepath",
+    "level" : "levels/level0.csv",
+    "metadata" : "levels/level0MD.csv"
+  },
+  {
+    "Id" : 1,
+    "name" : "Leaf",
+    "music" : "filepath",
+    "level" : "levels/level1.csv",
+    "metadata" : "levels/level1MD.csv"
+  },
+  {
+    "Id" : 2,
+    "name" : "Mist",
+    "music" : "filepath",
+    "level" : "levels/level2.csv",
+    "metadata" : "levels/level2MD.csv"
+  },
+  {
+    "Id" : 3,
+    "name" : "Leaf",
+    "music" : "filepath",
+    "level" : "levels/level3.csv",
+    "metadata" : "levels/level3MD.csv"
+  }
+]
