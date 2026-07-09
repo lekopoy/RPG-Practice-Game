@@ -1,6 +1,11 @@
 import pygame
 from src.levelHandler.collisonHandler import collsion
 
+def changeDirection(key, worldX, worldY, currentChar, game):
+    if key == pygame.K_w:
+        velocityX = -3
+        currentChar = 2
+
 def move(worldX, worldY, currentChar, game):
     keys = pygame.key.get_pressed()
     if keys[pygame.K_w]:
