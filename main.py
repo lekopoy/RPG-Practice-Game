@@ -30,6 +30,10 @@ character = [
 
 currentChar = 0
 
+velocityX = 0
+velocityY = 0
+movementKeys = []
+
 worldX = SIZE[0]/2
 worldY = SIZE[1]/2
 
@@ -67,8 +71,12 @@ while running:
     for event in pg.event.get():
         if event.type == pg.QUIT:
             running = False
+        elif event.type == pg.KEYDOWN:
+            velocityX, velocityY, movementKeys = movement.changeDirection(event.key, velocityX, velocityY, movementKeys)
+        elif event.type == pg.KEYUP:
+            velocityX, velocityY, movementKeys = movement.keyReleased(event.key, velocityX, velocityY, movementKeys)
 
-    worldX, worldY, currentChar = movement.move(worldX, worldY, currentChar, game)
+    worldX, worldY, currentChar = movement.move(worldX, worldY, velocityX, velocityY, currentChar, game)
             
     screen.fill((0,0,0))
     
