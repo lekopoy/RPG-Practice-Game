@@ -11,8 +11,6 @@ playerRect = pygame.Rect(
 )
 
 def collsion(newWorldX, newWorldY, game, worldX, worldY):
-    if newWorldX > ((len(game.levelMap[0]) * 64) - SIZE[0]/2) - 24 or newWorldX > (-SIZE[0]/2) + 24 or newWorldY > ((len(game.levelMap) * 64) - SIZE[1]/2) - 24 or newWorldY > (-SIZE[1]/2) + 24 :
-        return True
     for i, line in enumerate(game.levelMap):
         for f, tile in enumerate(line):
             tile = int(tile)
