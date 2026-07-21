@@ -82,7 +82,7 @@ while running:
 
     worldX, worldY, currentChar = movement.move(worldX, worldY, velocityX, velocityY, currentChar, game)
             
-    screen.fill((0,0,0))
+    screen.fill((119,202,254))
     
     drawMap.draw(game, screen, worldX, worldY)
             

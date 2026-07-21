@@ -72,7 +72,7 @@ def move(worldX, worldY, velocityX, velocityY, currentChar, game):
     if velocityX == 0 and velocityY == 0:
         return worldX, worldY, currentChar
     
-    worldX += velocityX if not collsion(worldX + velocityX, worldY, game) else 0
-    worldY += velocityY if not collsion(worldX, worldY + velocityY, game) else 0
+    worldX += velocityX if not collsion(worldX + velocityX, worldY, game, worldX, worldY) else 0
+    worldY += velocityY if not collsion(worldX, worldY + velocityY, game, worldX, worldY) else 0
     
     return worldX, worldY, currentChar
