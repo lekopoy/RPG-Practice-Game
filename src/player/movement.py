@@ -1,11 +1,10 @@
 import pygame
 from src.levelHandler.collisonHandler import collsion
 
-validKeys = [pygame.K_w, pygame.K_s, pygame.K_a, pygame.K_d]
-validKeys = set(validKeys)
-
 def keyAssignment(key, velocityX, velocityY, changedVelocity, numChange):    
+    
     numChange = 3 if numChange else 0
+    
     if key == pygame.K_w:
         velocityY = -numChange
         changedVelocity = "Y"
@@ -22,10 +21,14 @@ def keyAssignment(key, velocityX, velocityY, changedVelocity, numChange):
     return velocityX, velocityY, changedVelocity
 
 def keyReleased(key, velocityX, velocityY, keysList):
+    
     changedVelocity = None
+    
     if not len(keysList) > 1:
         del keysList[0]
+        
         velocityX, velocityY, changedVelocity = keyAssignment(key, velocityX, velocityY, changedVelocity, False)
+        
         return velocityX, velocityY, keysList
         
     if key in keysList:
@@ -36,6 +39,7 @@ def keyReleased(key, velocityX, velocityY, keysList):
         
         del keysList[idx]
         lastKey = keysList[idx - 1]
+        
         velocityX, velocityY, changedVelocity = keyAssignment(key, velocityX, velocityY, changedVelocity, False)
         velocityX, velocityY, changedVelocity = keyAssignment(lastKey, velocityX, velocityY, changedVelocity, True)
             
@@ -43,9 +47,6 @@ def keyReleased(key, velocityX, velocityY, keysList):
 
 def changeDirection(key, velocityX, velocityY, keysList):
     changedVelocity = None
-    
-    if not key in validKeys:
-        return velocityX, velocityY, keysList
     
     if key in keysList:
         return velocityX, velocityY, keysList

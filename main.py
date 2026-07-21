@@ -32,6 +32,8 @@ currentChar = 0
 
 velocityX = 0
 velocityY = 0
+validMovementKeys = [pg.K_w, pg.K_s, pg.K_a, pg.K_d]
+validMovementKeys = set(validMovementKeys)
 movementKeys = []
 
 worldX = SIZE[0]/2
@@ -72,9 +74,11 @@ while running:
         if event.type == pg.QUIT:
             running = False
         elif event.type == pg.KEYDOWN:
-            velocityX, velocityY, movementKeys = movement.changeDirection(event.key, velocityX, velocityY, movementKeys)
+            if event.key in validMovementKeys:
+                velocityX, velocityY, movementKeys = movement.changeDirection(event.key, velocityX, velocityY, movementKeys)
         elif event.type == pg.KEYUP:
-            velocityX, velocityY, movementKeys = movement.keyReleased(event.key, velocityX, velocityY, movementKeys)
+            if event.key in validMovementKeys:
+                velocityX, velocityY, movementKeys = movement.keyReleased(event.key, velocityX, velocityY, movementKeys)
 
     worldX, worldY, currentChar = movement.move(worldX, worldY, velocityX, velocityY, currentChar, game)
             
