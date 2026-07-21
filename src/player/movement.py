@@ -22,7 +22,6 @@ def keyAssignment(key, velocityX, velocityY, changedVelocity, numChange):
     return velocityX, velocityY, changedVelocity
 
 def keyReleased(key, velocityX, velocityY, keysList):
-    print(keysList)
     changedVelocity = None
     if not len(keysList) > 1:
         del keysList[0]
@@ -32,7 +31,6 @@ def keyReleased(key, velocityX, velocityY, keysList):
     if key in keysList:
         idx = keysList.index(key)
         if not idx + 1 == len(keysList):
-            velocityX, velocityY, changedVelocity = keyAssignment(key, velocityX, velocityY, changedVelocity, False)
             del keysList[idx]
             return velocityX, velocityY, keysList
         
