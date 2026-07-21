@@ -75,10 +75,10 @@ while running:
             running = False
         elif event.type == pg.KEYDOWN:
             if event.key in validMovementKeys:
-                velocityX, velocityY, movementKeys = movement.changeDirection(event.key, velocityX, velocityY, movementKeys)
+                velocityX, velocityY, movementKeys, currentChar = movement.changeDirection(event.key, velocityX, velocityY, movementKeys, currentChar)
         elif event.type == pg.KEYUP:
             if event.key in validMovementKeys:
-                velocityX, velocityY, movementKeys = movement.keyReleased(event.key, velocityX, velocityY, movementKeys)
+                velocityX, velocityY, movementKeys, currentChar = movement.keyReleased(event.key, velocityX, velocityY, movementKeys, currentChar)
 
     worldX, worldY, currentChar = movement.move(worldX, worldY, velocityX, velocityY, currentChar, game)
             
