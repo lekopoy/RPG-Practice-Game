@@ -31,7 +31,7 @@ def collsion(newWorldX, newWorldY, game, worldX, worldY):
             if not tileprop.props[prop][1]:
                 continue
             
-            propRect = pygame.Rect((64 * f) - newWorldX, (64 * i) - newWorldY, 64, 64)
+            propRect = pygame.Rect(((64 * f) - newWorldX) + 16, ((64 * i) - newWorldY) + 16, 48, 48)
             if playerRect.colliderect(propRect):
                 return True
     return False

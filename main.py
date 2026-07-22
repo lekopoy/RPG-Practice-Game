@@ -84,7 +84,7 @@ while running:
             
     screen.fill((119,202,254))
     
-    drawMap.draw(game, screen, worldX, worldY)
+    drawMap.draw(game, screen, worldX, worldY, SIZE)
             
     screen.blit(character[currentChar], (SIZE[0]/2 - 24, SIZE[1]/2 - 24))
     
