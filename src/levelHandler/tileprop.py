@@ -18,6 +18,7 @@ tiles = [
     (pygame.transform.scale(pygame.image.load("assets/tiles/water_single_right.jpg"), [64,64]), True),
     (pygame.transform.scale(pygame.image.load("assets/tiles/water_single_left.jpg"), [64,64]), True),
     (pygame.transform.scale(pygame.image.load("assets/tiles/water_single_bottom.jpg"), [64,64]), True),
+    (pygame.transform.scale(pygame.image.load("assets/tiles/brick.jpg"), [64,64]), True),
 ]
 
 props = [
