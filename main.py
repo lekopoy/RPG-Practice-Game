@@ -63,12 +63,6 @@ def levelSwitch():
 
 game = levelLoader.loadLevel(levelData)
 
-try:
-    with open(savesData, "w") as file:
-        json.dump(JSONDATA, file, indent=2)
-except FileNotFoundError:
-    print("File not found")
-
 while running:
     for event in pg.event.get():
         if event.type == pg.QUIT:
