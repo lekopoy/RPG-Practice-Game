@@ -2,6 +2,7 @@ import json
 import random as rng
 import pygame as pg
 
+from src.menu import menu
 from src.levelHandler import loader as levelLoader
 from src.levelHandler import drawMap
 from src.player import movement
@@ -39,20 +40,7 @@ movementKeys = []
 worldX = SIZE[0]/2
 worldY = SIZE[1]/2
 
-currentLevel = 0
 running = True
-
-JSONDATA = [
-  {
-    "Id" : 0
-  },
-  {
-    "Id" : 1
-  },
-  {
-    "Id" : 2
-  }
-]
 
 class Menu():
     def __init__(self):
@@ -61,26 +49,39 @@ class Menu():
 def levelSwitch():
     pass
 
+currentState = "menu"
+
 game = levelLoader.loadLevel(levelData)
 
 while running:
     for event in pg.event.get():
         if event.type == pg.QUIT:
             running = False
-        elif event.type == pg.KEYDOWN:
+        elif event.type == pg.KEYDOWN and currentState == "game":
             if event.key in validMovementKeys:
                 velocityX, velocityY, movementKeys, currentChar = movement.changeDirection(event.key, velocityX, velocityY, movementKeys, currentChar)
-        elif event.type == pg.KEYUP:
+        elif event.type == pg.KEYUP and currentState == "game":
             if event.key in validMovementKeys:
                 velocityX, velocityY, movementKeys, currentChar = movement.keyReleased(event.key, velocityX, velocityY, movementKeys, currentChar)
-
-    worldX, worldY, currentChar = movement.move(worldX, worldY, velocityX, velocityY, currentChar, game)
-            
-    screen.fill((119,202,254))
     
-    drawMap.draw(game, screen, worldX, worldY, SIZE)
+    mouseButton1 = pg.mouse.get_pressed()
+
+    if mouseButton1[0] and currentState == "menu":
+        running, currentState = menu.click(pg.mouse.get_pos(), running, currentState)
+
+    if currentState == "menu":
+        menu.logic()
+    elif currentState == "game":
+        worldX, worldY, currentChar = movement.move(worldX, worldY, velocityX, velocityY, currentChar, game)
             
-    screen.blit(character[currentChar], (SIZE[0]/2 - 24, SIZE[1]/2 - 24))
+    if currentState == "menu":
+        screen.fill((12, 12, 12))
+        menu.draw(screen, pg.mouse.get_pos())
+    elif currentState == "game":
+        screen.fill((119,202,254))
+        drawMap.draw(game, screen, worldX, worldY, SIZE)
+            
+        screen.blit(character[currentChar], (SIZE[0]/2 - 24, SIZE[1]/2 - 24))
     
     pg.display.flip()
     Clock.tick(frameRate)
