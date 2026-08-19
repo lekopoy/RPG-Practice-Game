@@ -28,7 +28,7 @@ def draw(screen, play, settings, quitText, mouseCords):
         pg.draw.rect(screen, (0, 128, 128), (188, 200, 200, 60), 1, 20)
     elif 413 <= mouseCords[0] <= 613 and 200 <= mouseCords[1] <= 260:
         pg.draw.rect(screen, (0, 128, 128), (413, 200, 200, 60), 1, 20)
-    if 188 <= mouseCords[0] <= 388 and 275 <= mouseCords[1] <= 325:
+    if 188 <= mouseCords[0] <= 388 and 275 <= mouseCords[1] <= 335:
         pg.draw.rect(screen, (0, 128, 128), (188, 275, 200, 60), 1, 20)
-    elif 413 <= mouseCords[0] <= 613 and 275 <= mouseCords[1] <= 325:
+    elif 413 <= mouseCords[0] <= 613 and 275 <= mouseCords[1] <= 335:
         pg.draw.rect(screen, (0, 128, 128), (413, 275, 200, 60), 1, 20)

@@ -63,11 +63,9 @@ while running:
         elif event.type == pg.KEYUP and currentState == "game":
             if event.key in validMovementKeys:
                 velocityX, velocityY, movementKeys, currentChar = movement.keyReleased(event.key, velocityX, velocityY, movementKeys, currentChar)
-    
-    mouseButton1 = pg.mouse.get_pressed()
-
-    if mouseButton1[0] and currentState == "menu":
-        running, currentState = menu.click(pg.mouse.get_pos(), running, currentState)
+        elif event.type == pg.MOUSEBUTTONDOWN and currentState == "menu":
+            if event.button == 1:
+                running, currentState = menu.click(pg.mouse.get_pos(), currentState, running)
 
     if currentState == "menu":
         menu.logic()
