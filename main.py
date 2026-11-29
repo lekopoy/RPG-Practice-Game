@@ -23,10 +23,10 @@ savesData = "data/saves.json"
 font = pg.font.SysFont("Calibri", 50, True, False)
 
 character = [
-    pg.transform.scale(pg.image.load("assets/characters/characterFront.png"), [48,48]),
-    pg.transform.scale(pg.image.load("assets/characters/characterLeft.png"), [48,48]),
-    pg.transform.scale(pg.image.load("assets/characters/characterBack.png"), [48,48]),
-    pg.transform.scale(pg.image.load("assets/characters/characterRight.png"), [48,48]),
+    pg.transform.scale(pg.image.load("assets/characters/characterFront.png"), [60,60]),
+    pg.transform.scale(pg.image.load("assets/characters/characterLeft.png"), [60,60]),
+    pg.transform.scale(pg.image.load("assets/characters/characterBack.png"), [60,60]),
+    pg.transform.scale(pg.image.load("assets/characters/characterRight.png"), [60,60]),
 ]
 
 currentChar = 0
@@ -79,7 +79,8 @@ while running:
         screen.fill((119,202,254))
         drawMap.draw(game, screen, worldX, worldY, SIZE)
             
-        screen.blit(character[currentChar], (SIZE[0]/2 - 24, SIZE[1]/2 - 24))
+        #pg.draw.rect(screen, [255, 0, 0], (SIZE[0]/2 - 10, SIZE[1]/2 - 10, 20, 20)) // Debug line for center of screen
+        screen.blit(character[currentChar], (SIZE[0]/2 - 30, SIZE[1]/2 - 30))
     
     pg.display.flip()
     Clock.tick(frameRate)
