@@ -4,37 +4,96 @@ pg.init()
 
 title = pg.image.load("assets/lekopoyCompany.png")
 title2 = pg.image.load("assets/lekoGamesCompany.png")
+background = pg.transform.gaussian_blur(pg.image.load("assets/menu/tempBackground.png"), radius=5)
+border = pg.image.load("assets/menu/border.png")
 
-def buttons(mouseCords, currentState, running, current):
-    if 188 <= mouseCords[0] <= 388 and 200 <= mouseCords[1] <= 260:
+playButton = pg.Surface((125, 30), pg.SRCALPHA) # original length was 200 pixels, just a note in case I want to remake something with that
+playTick = 0
+
+settingsButton = pg.Surface((125, 30), pg.SRCALPHA)
+settingsTick = 0
+
+creditsButton = pg.Surface((125, 30), pg.SRCALPHA)
+creditsTick = 0
+
+quitButton = pg.Surface((125, 30), pg.SRCALPHA)
+quitTick = 0
+
+playButton.fill((36, 36, 36, playTick))
+settingsButton.fill((36, 36, 36, settingsTick))
+creditsButton.fill((36, 36, 36, creditsTick))
+quitButton.fill((36, 36, 36, quitTick))
+
+def buttons(mouseCords, currentState, running, current, inTransition):
+    if 10 <= mouseCords[0] <= 135 and 125 <= mouseCords[1] <= 155:
         currentState = "game"
-    elif 413 <= mouseCords[0] <= 613 and 200 <= mouseCords[1] <= 260:
+        pg.mouse.set_cursor(pg.SYSTEM_CURSOR_ARROW)
+    elif 10 <= mouseCords[0] <= 135 and 165 <= mouseCords[1] <= 195:
         current = "settings"
-    if 188 <= mouseCords[0] <= 388 and 275 <= mouseCords[1] <= 325:
+        inTransition = True
+        pg.mouse.set_cursor(pg.SYSTEM_CURSOR_ARROW)
+    if 10 <= mouseCords[0] <= 135 and 205 <= mouseCords[1] <= 235:
         print("Clicked")
-    elif 413 <= mouseCords[0] <= 613 and 275 <= mouseCords[1] <= 325:
+        pg.mouse.set_cursor(pg.SYSTEM_CURSOR_ARROW)
+    elif 10 <= mouseCords[0] <= 135 and 245 <= mouseCords[1] <= 275:
         running = False
+        pg.mouse.set_cursor(pg.SYSTEM_CURSOR_ARROW)
         
-    return running, currentState, current
+    return running, currentState, current, inTransition
 
-def draw(screen, play, settings, quitText, mouseCords):
-    pg.draw.rect(screen, (36,36,36), (188, 200, 200, 60), 0, 20) # Play Button
-    pg.draw.rect(screen, (36,36,36), (188, 275, 200, 60), 0, 20) # Settings Button
-    pg.draw.rect(screen, (36,36,36), (413, 200, 200, 60), 0, 20) # Idk Yet Button
-    pg.draw.rect(screen, (36,36,36), (413, 275, 200, 60), 0, 20) # Quit Button
-    
-    screen.blit(play, (252, 213))
-    screen.blit(settings, (441, 213))
-    screen.blit(quitText, (477, 288))
-    
-    if 188 <= mouseCords[0] <= 388 and 200 <= mouseCords[1] <= 260:
-        pg.draw.rect(screen, (0, 128, 128), (188, 200, 200, 60), 1, 20)
-    elif 413 <= mouseCords[0] <= 613 and 200 <= mouseCords[1] <= 260:
-        pg.draw.rect(screen, (0, 128, 128), (413, 200, 200, 60), 1, 20)
-    if 188 <= mouseCords[0] <= 388 and 275 <= mouseCords[1] <= 335:
-        pg.draw.rect(screen, (0, 128, 128), (188, 275, 200, 60), 1, 20)
-    elif 413 <= mouseCords[0] <= 613 and 275 <= mouseCords[1] <= 335:
-        pg.draw.rect(screen, (0, 128, 128), (413, 275, 200, 60), 1, 20)
+def draw(screen, play, settings, credits, quitText, mouseCords):
+    global playTick
+    global settingsTick
+    global creditsTick
+    global quitTick
         
-    #screen.blit(title, (280,50))
-    screen.blit(title2, (275,25))
+    # Handles hover effect
+    if 10 <= mouseCords[0] <= 135 and 125 <= mouseCords[1] <= 155: # Checks if actively hovering
+        pg.mouse.set_cursor(pg.SYSTEM_CURSOR_HAND)
+        playTick += 4 if playTick <= 64 else playTick == 64
+        playButton.fill((36, 36, 36, playTick))
+    elif playTick != 0: # Checks if was just hovered
+        pg.mouse.set_cursor(pg.SYSTEM_CURSOR_ARROW)
+        playTick -= 4
+        playButton.fill((36, 36, 36, playTick))
+    if 10 <= mouseCords[0] <= 135 and 165 <= mouseCords[1] <= 195:
+        pg.mouse.set_cursor(pg.SYSTEM_CURSOR_HAND)
+        settingsTick += 4 if settingsTick <= 64 else settingsTick == 64
+        settingsButton.fill((36, 36, 36, settingsTick))
+    elif settingsTick != 0:
+        pg.mouse.set_cursor(pg.SYSTEM_CURSOR_ARROW)
+        settingsTick -= 4
+        settingsButton.fill((36, 36, 36, settingsTick))
+    if 10 <= mouseCords[0] <= 135 and 205 <= mouseCords[1] <= 235:
+        pg.mouse.set_cursor(pg.SYSTEM_CURSOR_NO)
+        creditsTick += 4 if creditsTick <= 64 else creditsTick == 64
+        creditsButton.fill((36, 36, 36, creditsTick))
+    elif creditsTick != 0:
+        pg.mouse.set_cursor(pg.SYSTEM_CURSOR_ARROW)
+        creditsTick -= 4
+        creditsButton.fill((36, 36, 36, creditsTick))
+    if 10 <= mouseCords[0] <= 135 and 245 <= mouseCords[1] <= 275:
+        pg.mouse.set_cursor(pg.SYSTEM_CURSOR_HAND)
+        quitTick += 4 if quitTick <= 64 else quitTick == 64
+        quitButton.fill((36, 36, 36, quitTick))
+    elif quitTick != 0:
+        pg.mouse.set_cursor(pg.SYSTEM_CURSOR_ARROW)
+        quitTick -= 4
+        quitButton.fill((36, 36, 36, quitTick))
+    
+    # Draw Menu
+    
+    screen.blit(background, (0,0))
+    screen.blit(border, (0,0))
+    
+    screen.blit(playButton, (10, 125)) # Play Button
+    screen.blit(settingsButton, (10, 165)) # Settings Button
+    screen.blit(creditsButton, (10, 205)) # Credits Button
+    screen.blit(quitButton, (10, 245)) # Quit Button
+    
+    screen.blit(play, (16, 127))
+    screen.blit(settings, (16, 167))
+    screen.blit(credits, (16, 207))
+    screen.blit(quitText, (16, 247))
+        
+    screen.blit(title, (0,-40))
